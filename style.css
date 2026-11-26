@@ -1,0 +1,81 @@
+body{
+    font-family: 'Nunito', sans-serif;
+    display: flex;
+    margin: 0;
+}
+
+button {
+    font-family: 'Nunito', sans-serif;
+}
+
+input{
+    font-family: 'Nunito', sans-serif;
+}
+
+.main-button-close{
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 5px;
+    border-color: #797979;
+    padding: 10px 20px;
+    font-size: larger;
+    text-decoration: none;
+}
+.main-button-open{
+    background-color: #797979;
+    color: #ffffff;
+    border-radius: 5px;
+    border-color: #000000;
+    padding: 10px 20px;
+    font-size: larger;
+    text-decoration: none;
+}
+
+.tasks-box{
+    border: 1px solid #000000;
+    border-radius: 15px;
+    margin: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.tasks-box p{
+    margin: 0 0 10px 0;
+}
+
+.Add-new-task-button{
+    font-size: 15px;
+}
+
+.navbar{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-right: 1px solid #000000;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+#add-task-button{
+    padding: 8px 15px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.delete-button{
+    padding: 5px 10px;
+    border-radius: 5px;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+#Task-list label{
+    cursor: pointer;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+main{
+    flex: 1;
+    background-color: #eef0f5;
+}

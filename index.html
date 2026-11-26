@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<head>
+    <title>Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+    <a href = "index.html" class = "main-button-open">Timer</a>
+    <a href = "Tasks.html" class = "main-button-close">Tasks</a>
+    <a href = "Summaries.html" class = "main-button-close">Summaries</a>
+    <a href = "Streak and badges.html" class = "main-button-close">Streak and badges</a>
+    <a href = "Settings.html" class = "main-button-close">Settings</a>
+    </nav>
+
+    <main>
+        <h1>Timer</h1>
+        <div id = "focus-break-buttons">
+            <button>Focus</button>
+            <button>Short Break</button>
+            <button>Long Break</button>
+        </div>
+
+        <div id = "timer-circle">
+            <p id="mode-label">Focus</p>
+            <h2 id="time-display">25:00</h2>
+        </div>
+
+        <div id = "start-stop-buttons">
+            <button id="start-button">Start</button>
+            <button id="reset-button">Reset</button>
+            <button id="skip-button">Skip</button>
+        </div>
+
+        <div>
+            <p>Current task</p>
+            <select id = "task-select">
+                <option value = "">There is no task for now</option>
+            </select>
+        </div>
+
+        <div>
+            <p>Timer system</p>
+            <button class="system-btn" data-focus="25" data-short="5">25/5</button>
+            <button class="system-btn" data-focus="45" data-short="15">45/15</button>
+            <button class="system-btn" data-focus="50" data-short="10">50/10</button>
+            <button class="system-btn" data-focus="90" data-short="20">90/20</button>
+        </div>
+    </main>
+
+    <script src = "timer.js"></script>
+</body>
+</html>
