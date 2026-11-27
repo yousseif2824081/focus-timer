@@ -2,7 +2,9 @@
 <head>
     <title>Focus Timer</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav class="navbar">
@@ -16,13 +18,13 @@
     <main>
         <h1>Timer</h1>
         <div id = "focus-break-buttons">
-            <button>Focus</button>
-            <button>Short Break</button>
-            <button>Long Break</button>
+            <button id = "focus-mode-button">Focus</button>
+            <button id = "short-break-button">Short Break</button>
+            <button id = "long-break-button">Long Break</button>
         </div>
 
         <div id = "timer-circle">
-            <p id="mode-label">Focus</p>
+            <p class = "focus-in-timer" id="mode-label">Focus</p>
             <h2 id="time-display">25:00</h2>
         </div>
 
@@ -41,10 +43,10 @@
 
         <div>
             <p>Timer system</p>
-            <button class="system-btn" data-focus="25" data-short="5">25/5</button>
-            <button class="system-btn" data-focus="45" data-short="15">45/15</button>
-            <button class="system-btn" data-focus="50" data-short="10">50/10</button>
-            <button class="system-btn" data-focus="90" data-short="20">90/20</button>
+            <button class="system-button" data-focus="25" data-short="5" data-long="10">25:5</button>
+            <button class="system-button" data-focus="45" data-short="15" data-long="25">45:15</button>
+            <button class="system-button" data-focus="50" data-short="10" data-long="20">50:10</button>
+            <button class="system-button" data-focus="90" data-short="20" data-long="30">90:20</button>
         </div>
     </main>
 
