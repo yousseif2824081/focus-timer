@@ -11,6 +11,7 @@ const taskSelect = document.getElementById('task-select');
 const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
 const activeTasks = savedTasks.filter(t => !t.done);
 const progressRing = document.getElementById('progress-ring');
+const dots = document.querySelectorAll('.dot');
 
 let timeleft = 25 * 60;
 let timerInterval = null;
@@ -19,6 +20,7 @@ let shortBreakMinutes = 5;
 let longBreakMinutes = 15;
 let currentMode = 'Focus';
 let focusCount = 0;
+let shortBreakCount = 0;
 
 function updateDisplay(){
     const mins = Math.floor(timeleft/60);
@@ -41,6 +43,17 @@ function updateDisplay(){
     const offset = 1005 - (percent / 100) * 1005;
     progressRing.style.strokeDashoffset = -offset;
 
+}
+
+function updateDots(){
+    dots.forEach((dots, index) =>{
+        if (index < shortBreakCount){
+            dots.classList.add('completed');
+        }
+        else{
+            dots.classList.remove('completed');
+        }
+    });
 }
 
 function switchMode(mode){
@@ -85,17 +98,23 @@ function switchMode(mode){
 
 function nextSession(){
     if(currentMode === 'Focus'){
-        focusCount++;
-        if (focusCount % 3 === 0){
+        if(shortBreakCount === 3) {
             switchMode('Long break');
         }
-
-        else{
+        else {
             switchMode('Short break');
         }
     }
 
-    else {
+    else if (currentMode === 'Short break'){
+        shortBreakCount++;
+        updateDots();
+        switchMode('Focus');
+    }
+
+    else{
+        shortBreakCount = 0;
+        updateDots();
         switchMode('Focus');
     }
 }
