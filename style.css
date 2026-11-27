@@ -80,18 +80,6 @@ main{
     background-color: #eef0f5;
 }
 
-#timer-circle{
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    margin: 20px 0;
-    background: radial-gradient(closest-side, #f5f5f5 88%, transparent 89% 100%),conic-gradient(#cccccc calc(100% - var(--progress, 100%)), #000000 0);
-    align-items: center;
-    justify-content: center;
-}
-
 #mode-label {
     font-weight: bold;
     font-size: 25px;
@@ -100,4 +88,139 @@ main{
 
 #time-display {
     margin: 3px 0 0 0;
+}
+
+#timer-circle{
+    width: 360px;
+    height: 360px;
+    margin: 20px 0;
+    position: relative;
+}
+
+#timer-circle svg{
+    transform: rotate(-90deg);
+    width: 360px;
+    height: 360px;
+    display: block;
+}
+
+#timer-circle circle{
+    fill: none;
+    stroke-width: 15px;
+}
+
+.bg-ring{
+    stroke: #cccccc;
+}
+
+#progress-ring{
+    stroke: #e53935;
+    stroke-linecap: round;
+    stroke-dasharray: 1005;
+    stroke-dashoffset: 0;
+    transition: stroke 0.3s;
+}
+
+.timer-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+#focus-break-buttons{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#focus-break-buttons button {
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 25px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#focus-break-buttons button.active{
+    background-color: #000000;
+    color: #ffffff;
+}
+
+#start-stop-buttons{
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#start-stop-buttons button{
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 25px;
+    border: 1px solid #000000;
+    padding: 12px 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#task-select{
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 15px;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    min-width: 220px;
+}
+
+.system-button{
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    border-radius: 20px;
+    padding: 8px 18px;
+    cursor: pointer;
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+.system-button.active{
+    background-color: #000000;
+    color: #ffffff;
+}
+
+button{
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+.main-button-close{
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+.main-button-open{
+    transition: transform 0.2s, background-color 0.2s, opacity 0.2s;
+}
+
+button:hover{
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.main-button-close:hover{
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+.main-button-open:hover{
+    transform: translateY(-2px);
+    opacity: 0.85;
+}
+
+button:active{
+    transform: translateY(0);
 }

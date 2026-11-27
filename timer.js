@@ -10,7 +10,7 @@ const systemButtons = document.querySelectorAll('.system-button');
 const taskSelect = document.getElementById('task-select');
 const savedTasks = JSON.parse(localStorage.getItem('tasks')) || [];
 const activeTasks = savedTasks.filter(t => !t.done);
-const timerCircle = document.getElementById('timer-circle');
+const progressRing = document.getElementById('progress-ring');
 
 let timeleft = 25 * 60;
 let timerInterval = null;
@@ -37,8 +37,10 @@ function updateDisplay(){
     }
 
     const percent = (timeleft/total) * 100;
+    
+    const offset = 1005 - (percent / 100) * 1005;
+    progressRing.style.strokeDashoffset = -offset;
 
-    timerCircle.style.setProperty('--progress', `${percent}%`);
 }
 
 function switchMode(mode){
@@ -60,7 +62,25 @@ function switchMode(mode){
         timeleft = longBreakMinutes * 60;
     }
 
+    if (mode === 'Focus') progressRing.style.stroke = '#e53935';
+    if (mode === 'Short break') progressRing.style.stroke = '#43a047';
+    if (mode === 'Long break') progressRing.style.stroke = '#1e88e5';
+
     updateDisplay();
+
+    focusModeButton.classList.remove('active');
+    shortBreakButton.classList.remove('active');
+    longBreakButton.classList.remove('active');
+
+    if(mode === 'Focus'){
+        focusModeButton.classList.add('active');
+    }
+    if(mode === 'Short break'){
+        shortBreakButton.classList.add('active');
+    }
+    if(mode === 'Long break'){
+        longBreakButton.classList.add('active');
+    }
 }
 
 function nextSession(){
@@ -112,6 +132,8 @@ longBreakButton.addEventListener('click', () => switchMode('Long break'));
 
 systemButtons.forEach(btn => {
     btn.addEventListener('click', () => {
+        systemButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         focusMinutes = btn.dataset.focus;
         shortBreakMinutes = btn.dataset.short;
         longBreakMinutes = btn.dataset.long;
