@@ -24,7 +24,7 @@ function showTask(task) {
         task.done = checkbox.checked;
 
         if (task.done){
-            task.completedDate = new Date().toISOString().split('T');
+            task.completedDate = new Date().toISOString().split('T')[0];
         }
         else{
             task.completedDate = null;

@@ -16,7 +16,26 @@
     </nav>
 
     <main>
-        
+        <h1>Settings</h1>
+
+        <div class = "tasks-box">
+            <h2>Appearance</h2>
+
+            <label>
+                <input type = "checkbox" id = "dark-mode-toggle">
+                Enable dark mode
+            </label>
+        </div>
+
+        <div class = "tasks-box">
+            <h2>Data management</h2>
+
+            <button class = "danger-button" id = "clear-tasks-button">Clear completed tasks</button>
+            <button class = "danger-button" id = "reset-all-button">Reset all progress</button>
+        </div>
     </main>
+
+    <script src = "theme.js"></script>
+    <script src = "settings.js"></script>
 </body>
 </html>

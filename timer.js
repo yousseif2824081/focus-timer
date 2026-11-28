@@ -127,7 +127,7 @@ function recordSession(minutes){
         history[today] = {minutes: 0, pomodoros: 0};
     }
 
-    history[today].minutes += minutes;
+    history[today].minutes += Number(minutes);
     history[today].pomodoros += 1;
 
     localStorage.setItem('focusHistory', JSON.stringify(history));
