@@ -119,6 +119,20 @@ function nextSession(){
     }
 }
 
+function recordSession(minutes){
+    const today = new Date().toISOString().split('T')[0];
+    let history = JSON.parse(localStorage.getItem('focusHistory')) || {};
+
+    if (!history[today]){
+        history[today] = {minutes: 0, pomodoros: 0};
+    }
+
+    history[today].minutes += minutes;
+    history[today].pomodoros += 1;
+
+    localStorage.setItem('focusHistory', JSON.stringify(history));
+}
+
 startButton.addEventListener('click', () => {
     if (timerInterval){
         clearInterval(timerInterval);
@@ -131,6 +145,10 @@ startButton.addEventListener('click', () => {
             timeleft--;
             updateDisplay();
             if (timeleft <= 0) {
+                if(currentMode === 'Focus'){
+                    recordSession(focusMinutes);
+                }
+
                 nextSession();
             }
         }, 1000);
