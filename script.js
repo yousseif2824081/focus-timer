@@ -22,6 +22,14 @@ function showTask(task) {
 
     checkbox.addEventListener('change', () => {
         task.done = checkbox.checked;
+
+        if (task.done){
+            task.completedDate = new Date().toISOString().split('T');
+        }
+        else{
+            task.completedDate = null;
+        }
+        
         localStorage.setItem('tasks', JSON.stringify(tasks));
     });
 
